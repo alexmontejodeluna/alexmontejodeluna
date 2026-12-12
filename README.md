@@ -36,6 +36,7 @@ These Python and FastAPI prototypes mostly use **synthetic test data**; the firs
 
 | Repository | Domain & Verified Outcome |
 | --- | --- |
+| [TarjetaLab](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/tarjetalab) | [Interactive payment QA tool](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/ca894122986d02ddebb787b57ca47e7a71e0c265/examples/tarjetalab/index.html) for seven Stripe sandbox scenarios. [12 automated tests](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49008841913) check 500 synthetic records, export formats and input limits. |
 | [`prompt-injection-guard-eval`](https://github.com/alexmontejodeluna/prompt-injection-guard-eval) | OWASP LLM01/LLM02 firewall combining Unicode/Base64 deobfuscation, RAG-context scanning & output DLP (`ASR: 86.7% → 0.0%`, `FRR: 30.0% → 0.0%`). |
 | [`ai-production-release-gate`](https://github.com/alexmontejodeluna/ai-production-release-gate) | LLMOps paired-bootstrap regression gate, schema/safety/cost/`p95` SLA checks & canary auto-rollback API (`100%` defective releases blocked vs `33.3%` accuracy-only CI). |
 | [`sme-policy-rag-eval`](https://github.com/alexmontejodeluna/sme-policy-rag-eval) | Section-aware Markdown chunking + BM25/TF-IDF Hybrid RRF + abstention gate (`Recall@3: 54.2% → 100.0%`, `MRR: 0.979`). |
