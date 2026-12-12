@@ -34,6 +34,7 @@ I design, evaluate, and ship **production AI, data, and security systems** that 
 | Repository | Domain & Verified Outcome |
 | --- | --- |
 | [`prompt-injection-guard-eval`](https://github.com/alexmontejodeluna/prompt-injection-guard-eval) | OWASP LLM01/LLM02 firewall combining Unicode/Base64 deobfuscation, RAG-context scanning & output DLP (`ASR: 86.7% → 0.0%`, `FRR: 30.0% → 0.0%`). |
+| [`ai-production-release-gate`](https://github.com/alexmontejodeluna/ai-production-release-gate) | LLMOps paired-bootstrap regression gate, schema/safety/cost/`p95` SLA checks & canary auto-rollback API (`100%` defective releases blocked vs `33.3%` accuracy-only CI). |
 | [`sme-policy-rag-eval`](https://github.com/alexmontejodeluna/sme-policy-rag-eval) | Section-aware Markdown chunking + BM25/TF-IDF Hybrid RRF + abstention gate (`Recall@3: 54.2% → 100.0%`, `MRR: 0.979`). |
 | [`sql-data-quality-contract-gate`](https://github.com/alexmontejodeluna/sql-data-quality-contract-gate) | Declarative 7-gate SQLite + PSI distribution-drift CI gate blocking **5/5** corrupted batches before BI ingestion (`0` false blocks). |
 | [`api-sla-drift-monitor`](https://github.com/alexmontejodeluna/api-sla-drift-monitor) | FastAPI + SQLite SRE tail-latency (`p99` MAD) & multi-window burn-rate monitor (`100%` recall, `0%` false-alarm windows across `38,250` events). |
