@@ -5,6 +5,12 @@ Córdoba, Spain · [LinkedIn](https://www.linkedin.com/in/alexmdl/) · [All repo
 
 I work on integrating AI into business software. I planned AI adoption for several SMEs at the European Chamber of Commerce and teach professionals how to use AI with business data. I am a PhD student at the University of Córdoba, researching AI applications in business.
 
+### [Probar demo · Invoice automation](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/625f7ca8c638f08fe83083e0b608d691221aa4d1/examples/invoice_lab/web/index.html)
+
+Change the invoice amount, retry a failed delivery or test a restricted role. Four projects work together on synthetic data. The browser runs a trained text classifier and displays a recorded Ollama result for the ambiguous case. The ERP is simulated.
+
+[Integrated Python code](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_lab) · [Real Qwen inference and test run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092)
+
 ## Four applied AI projects
 
 These Python and FastAPI prototypes use **synthetic test data**. The figures below describe the test runs. Each repository documents how to reproduce the results and where the approach falls short.
