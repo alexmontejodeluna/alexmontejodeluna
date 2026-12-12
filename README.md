@@ -11,12 +11,13 @@ Change the invoice amount, retry a failed delivery or test a restricted role. Fo
 
 [Integrated Python code](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_lab) · [Real Qwen inference and test run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092)
 
-## Four applied AI projects
+## Applied AI projects
 
-These Python and FastAPI prototypes use **synthetic test data**. The figures below describe the test runs. Each repository documents how to reproduce the results and where the approach falls short.
+These Python and FastAPI prototypes mostly use **synthetic test data**; the first one uses a public dataset and a real local model. The figures below describe the test runs. Each repository documents how to reproduce the results and where the approach falls short.
 
 | Project | Engineering decision | Test result |
 | --- | --- | --- |
+| [Local LLM cascade](https://github.com/alexmontejodeluna/local-llm-cascade-eval) | Measure when a local LLM is worth calling: a classic classifier answers when confident, and Qwen2.5-1.5B (llama.cpp, CPU only) re-ranks its top 3 intents when it is not. | Public Bitext data, 540 test messages, 27 intents · With 5 labels per intent: **81.1% → 87.8%**. With 25, sending every message to the LLM scored 92.4% against 97.4% for the classic model; the cascade reached **98.3%** while calling the LLM on 8% of messages. |
 | [Invoice automation](https://github.com/alexmontejodeluna/ai-workflow-automation-engine) | Check the supplier and totals, deduplicate submissions, retry temporary ERP failures and route uncertain invoices to a person. | [100-invoice recovery test](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/erp_recovery) · A lost acknowledgement led to **20 extra postings** with blind retries and **zero** with receiver-enforced idempotency. |
 | [Hybrid ML and LLM routing](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router) | Use a cache, business rules and calibrated ML before calling a language model. Escalate uncertain, high-risk requests for review. | [Spanish and English evaluation](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/bilingual_eval) · Qwen and a hybrid gate each routed **57/60** correctly. The gate would have avoided nine calls, all in English. |
 | [SQL and document retrieval](https://github.com/alexmontejodeluna/enterprise-sql-rag-integration-api) | Apply role permissions before retrieval, enforce read-only SQL and handle a simulated ERP outage with a circuit breaker. | **15 of 15** cross-role access attempts blocked. The connector served 7 of 10 outage requests from cache. |
@@ -48,6 +49,6 @@ These Python and FastAPI prototypes use **synthetic test data**. The figures bel
 
 ## Technical Stack
 
-- **AI, ML & NLP:** Python, NumPy, scikit-learn, Pydantic v2, Hybrid RAG (BM25 + TF-IDF + RRF), Model Calibration (Temperature Scaling, Platt/PAVA), Prompt & Agent Security, Structured LLM Outputs (Ollama / OpenAI-compatible APIs)
+- **AI, ML & NLP:** Python, NumPy, scikit-learn, Pydantic v2, Hybrid RAG (BM25 + TF-IDF + RRF), Model Calibration (Temperature Scaling, Platt/PAVA), Prompt & Agent Security, Structured LLM Outputs (Ollama / OpenAI-compatible APIs), local GGUF models with llama.cpp and grammar-constrained decoding
 - **Backend, Integration & Containers:** FastAPI, REST APIs, SQL / SQLite (Window Functions, CTEs, Read-Only Query Guards), Circuit Breakers, Docker, Pytest, Git
 - **Governance, Security & Cloud:** GDPR / EU AI Act / ISO/IEC 27001:2022 Controls, Data Loss Prevention (DLP), RBAC, Terraform HCL / IAM Policy-as-Code, AWS & Azure fundamentals
