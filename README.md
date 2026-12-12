@@ -1,29 +1,25 @@
 # Alejandro Montejo de Luna
 
-**AI Engineer · Production Machine Learning, GenAI/LLMs & Enterprise Process Automation**  
-[LinkedIn (`alexmdl`)](https://www.linkedin.com/in/alexmdl/) · [GitHub Repositories](https://github.com/alexmontejodeluna?tab=repositories)
+**AI Engineer** · Machine learning, LLMs and business process automation  
+Córdoba, Spain · [LinkedIn](https://www.linkedin.com/in/alexmdl/) · [All repositories](https://github.com/alexmontejodeluna?tab=repositories)
 
----
+I work on integrating AI into business software. I planned AI adoption for several SMEs at the European Chamber of Commerce and teach professionals how to use AI with business data. I am a PhD student at the University of Córdoba, researching AI applications in business.
 
-## Engineering Focus
+## Four applied AI projects
 
-I design, evaluate, and ship **production AI, data, and security systems** that integrate cleanly with existing company software while keeping cost, latency, privacy, and auditability under control:
+These Python and FastAPI prototypes use **synthetic test data**. The figures below describe the test runs. Each repository documents how to reproduce the results and where the approach falls short.
 
-- **Hybrid AI Architecture (ML + Rules + LLMs):** Confidence-calibrated routing cascades that solve routine work with deterministic rules and classical ML at ~0.5 ms and zero API cost, escalating only genuinely ambiguous requests to Small or Frontier LLMs.
-- **Enterprise Systems & Data Integration:** Read-only SQL/ERP guards, pre-retrieval RBAC-filtered hybrid search (BM25 + TF-IDF + RRF), and fault-tolerant 3-state circuit breakers around legacy connectors.
-- **AI Privacy, Anonymization & Governance:** Checksum-validated PII pseudonymisation (`DNI`/`NIE` mod-23, `IBAN` mod-97, Luhn, secret entropy gates) before prompts leave the corporate perimeter, EU AI Act / GDPR policy routing, and PII-free HMAC audit logs.
-- **Reliable Automation & Evaluation:** Structured extraction with arithmetic/schema self-repair, claim-level RAG hallucination verification, data-quality contract gates, and automated `pytest` + reproducible benchmark suites.
-
----
-
-## Featured Production & AI Engineering Repositories
-
-| Repository | Focus Area | Verified Engineering Highlights |
+| Project | Engineering decision | Test result |
 | --- | --- | --- |
-| [`enterprise-sql-rag-integration-api`](https://github.com/alexmontejodeluna/enterprise-sql-rag-integration-api) | Enterprise SQL + RAG + Resilience | FastAPI + Docker service blocking **100% (20/20)** SQL mutation/comment/schema-dump attacks (vs `10%` naive filter), **0%** cross-role RBAC leaks across SQL & hybrid BM25+TF-IDF RAG (`100%` Recall@3), and **70%** ERP outage availability via 3-state circuit breaker (`p95: 850ms → 42ms`). |
-| [`hybrid-ml-llm-process-router`](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router) | Hybrid ML / LLM Architecture | FastAPI + Docker 5-tier cascade (`Cache -> Rules -> Temperature-Calibrated ML -> Small LLM -> Frontier LLM + HITL`). Across 3 held-out seeds (`2026`, `7`, `42`), matches or beats Always-Frontier accuracy (**`99.0%`** vs `98.7%`) while cutting API cost **`−76.6% to −79.4%`** and mean latency **`−74.7%` (`0.45ms` median)**. |
-| [`ai-workflow-automation-engine`](https://github.com/alexmontejodeluna/ai-workflow-automation-engine) | End-to-End Process Automation | FastAPI + Docker + SQLite idempotent workflow engine (business-rule gate, SHA-256 idempotency ledger, bounded retries, replayable DLQ & HITL approval queue): **0** duplicate/invalid ERP bookings, **100%** transient `503` recovery, and **100%** DLQ/HITL isolation across `150` operational events. |
-| [`llm-dlp-eu-ai-act-gateway`](https://github.com/alexmontejodeluna/llm-dlp-eu-ai-act-gateway) | AI Privacy, DLP & EU AI Act | FastAPI + Docker gateway validating DNI/NIE, IBAN, Luhn cards & entropy-filtered secrets with reversible pseudonymisation and PII-free HMAC logs. Cut prompt leak rate **`26.1% → 0%`** and benign false alarms **`50.4% → 0%`** across `504` labelled prompts (`120` look-alike traps). |
+| [Invoice automation](https://github.com/alexmontejodeluna/ai-workflow-automation-engine) | Check the supplier and totals, deduplicate submissions, retry temporary ERP failures and route uncertain invoices to a person. | **0 duplicate postings** across 150 simulated events, compared with 20 for direct delivery. All 15 temporary failures recovered on retry. |
+| [Hybrid ML and LLM routing](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router) | Use a cache, business rules and calibrated ML before calling a language model. Escalate uncertain, high-risk requests for review. | **71% of 300 test requests** bypassed the simulated LLMs (seed 2026). Modelled API cost fell 76.6% against the frontier-only baseline. |
+| [SQL and document retrieval](https://github.com/alexmontejodeluna/enterprise-sql-rag-integration-api) | Apply role permissions before retrieval, enforce read-only SQL and handle a simulated ERP outage with a circuit breaker. | **15 of 15** cross-role access attempts blocked. The connector served 7 of 10 outage requests from cache. |
+| [LLM privacy gateway](https://github.com/alexmontejodeluna/llm-dlp-eu-ai-act-gateway) | Pseudonymise supported identifiers, block credentials and keep raw personal data out of audit logs. | Across **264 sensitive prompts**, verbatim leaks fell from 69 with the regex baseline to 0 with validation. Names and addresses are outside the detector’s scope. |
+
+## Other AI evaluation projects
+
+| Repository | Focus area | Benchmark highlights |
+| --- | --- | --- |
 | [`rag-hallucination-faithfulness-eval`](https://github.com/alexmontejodeluna/rag-hallucination-faithfulness-eval) | RAG Verification & LLMOps | Claim-level faithfulness verifier with numeric grounding, polarity/modality alignment, and citation matching lifting subtle hallucination recall from `16.7%` (lexical) / `50.0%` (cosine) to **`100.0%` (`0.984 F1`)** at `0.020 ms/case`. |
 | [`llm-structured-invoice-eval`](https://github.com/alexmontejodeluna/llm-structured-invoice-eval) | Intelligent Document Processing | Multi-locale Pydantic v2 invoice extraction with OCR digit repair & VAT reconciliation (`40.0% → 100.0%` Micro-F1), catching **6/6** arithmetic mismatch traps with zero bad ERP auto-postings (includes optional local Ollama JSON-mode adapter). |
 
