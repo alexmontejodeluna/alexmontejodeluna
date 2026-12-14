@@ -11,6 +11,16 @@ Change the invoice amount, retry a failed delivery or test a restricted role. Fo
 
 [Integrated Python code](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_lab) · [Real Qwen inference and test run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092)
 
+## AI Teaching, Evaluation & Coordination
+
+Ready-to-teach vocational AI materials, reproducible teacher-assist grading evaluations, and empirical academic-integrity & curriculum-coordination kits (public datasets + synthetic benchmarks, zero real student data).
+
+| Repository | Pedagogical / Coordination Focus | Reproducible Result |
+| --- | --- | --- |
+| [`fp-ia-unidad-didactica-ml`](https://github.com/alexmontejodeluna/fp-ia-unidad-didactica-ml) | Complete 12h vocational ML unit (Módulo 5072, RD 279/2021 & RD 497/2024): temporal leakage, asymmetric costs, subgroup audit, starter labs, solutions, rubric & `check` CLI (`2,400` synthetic B2B invoices). | Random split + post-event leakage collapsed from **1.000** PR-AUC to **0.453** (`0%` recall) on future months vs **0.508** clean (`0.772` ROC-AUC); cost thresholding (`t=0.11`) cut expected loss **34.5%** (**€69,240 → €45,360**). |
+| [`local-llm-rubric-grader-eval`](https://github.com/alexmontejodeluna/local-llm-rubric-grader-eval) | Benchmark of 5 grading pipelines using local CPU `Qwen2.5` (`1.5B` & `3B` via `llama.cpp`) over `40` synthetic FP submissions (`28` standard + `12` bluff, terse, bug & injection traps) + AST triage. | Rubric + post-hoc AST guardrails raised agreement from **0.687** (holistic 3B, `3/3` injections hijacked) and **0.882** (rubric 3B, `1/3` hijacked) to **0.912 QWK** (`Spearman 0.921`, `MAE 1.35/12`), escalating **27.5%** (`3/3` injections caught). |
+| [`ai-education-coordination-kit`](https://github.com/alexmontejodeluna/ai-education-coordination-kit) | AI-detector false-positive audit (`n=160`: 80 pre-ChatGPT `XQuAD`/`SimpleWiki` + local `Qwen2.5-1.5B` perplexity + stylometry), Bayesian cohort simulator, EU AI Act policy & Pydantic-validated `16h / 32h / 60h` corporate AI curriculum. | At `85%` AI recall, combined detector hit **37.5% FPR** on standard/grammar-edited human text (`42.5%` on SimpleWiki via perplexity alone), yielding **79.88% false accusations (FDR)** in a `150×6` cohort at `10%` prevalence (**51.43%** even at `10%` FPR). |
+
 ## Applied AI projects
 
 These Python and FastAPI prototypes use public datasets and synthetic fixtures. The figures below describe the test runs. Each repository documents how to reproduce the results and where the approach falls short.
