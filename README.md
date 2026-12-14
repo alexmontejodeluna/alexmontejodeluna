@@ -5,6 +5,11 @@ Córdoba, Spain · [LinkedIn](https://www.linkedin.com/in/alexmdl/) · [All repo
 
 I work on integrating AI into business software. I planned AI adoption for several SMEs at the European Chamber of Commerce and teach professionals how to use AI with business data. I am a PhD student at the University of Córdoba, researching AI applications in business.
 
+### Teaching demos · Español
+
+- **[Blind marking lab](https://alexmontejodeluna.github.io/local-llm-rubric-grader-eval/)** · Score a synthetic Python submission before seeing the local model’s feedback. At a 6/12 cutoff the initial priority list missed 3 of 5 disagreements with the answer key. Expanding it from 11 to 17 reviews caught all 5 on the same 40 examples. [Facilitator notes](https://github.com/alexmontejodeluna/local-llm-rubric-grader-eval/blob/main/docs/sesion.md) · [Code](https://github.com/alexmontejodeluna/local-llm-rubric-grader-eval)
+- **[Would you sign off on these figures?](https://alexmontejodeluna.github.io/business-ai-workshop-kit/)** · Coordinate a six-hour workshop with Claude or printed examples. Trace a **€10,050.20** net adjustment across 480 synthetic rows, then explain why the full margin is still unknown. [Teaching plan and answer key](https://github.com/alexmontejodeluna/business-ai-workshop-kit/blob/main/docs/coordinacion.md) · [Code](https://github.com/alexmontejodeluna/business-ai-workshop-kit)
+
 ### [Probar demo · Invoice automation](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/625f7ca8c638f08fe83083e0b608d691221aa4d1/examples/invoice_lab/web/index.html)
 
 Change the invoice amount, retry a failed delivery or test a restricted role. Four projects work together on synthetic data. The browser runs a trained text classifier and displays a recorded Ollama result for the ambiguous case. The ERP is simulated.
